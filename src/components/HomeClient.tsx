@@ -23,6 +23,7 @@ import { SITE_CONFIG, buildWhatsAppUrl, getDemoCtaLabel } from "@/config/site";
 import { useLanguage } from "./LanguageProvider";
 import { BookYourTestSection } from "./BookYourTestSection";
 import { BannerCarousel } from "./BannerCarousel";
+import { LearnModesStrip } from "./LearnModesStrip";
 import {
   AccountsSketchSvg,
   AllSubjectsSketchSvg,
@@ -173,6 +174,11 @@ export function HomeClient() {
           1. FULL-WIDTH HOME BANNER CAROUSEL
       ================================================================== */}
       <BannerCarousel />
+
+      {/* =================================================================
+          1b. CHOOSE HOW YOU LEARN BEST (4 real modes, notebook card strip)
+      ================================================================== */}
+      <LearnModesStrip />
 
       {/* =================================================================
           2. COURSE FINDER (Graph-paper sheet, asymmetric layout)
