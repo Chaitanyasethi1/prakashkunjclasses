@@ -111,3 +111,38 @@ export const registrationFullSchema = registrationStep1Schema
 
 export type RegistrationInput = z.input<typeof registrationFullSchema>;
 export type RegistrationData = z.output<typeof registrationFullSchema>;
+
+export const ADMISSION_TEST_CLASS_GROUPS = [
+  "VI–VIII",
+  "IX–X",
+  "XI–XII Science",
+  "XI–XII Commerce",
+] as const;
+
+export const admissionTestSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Please enter the student's full name (at least 2 characters).")
+    .max(80, "Name cannot exceed 80 characters."),
+  phone: indianMobileSchema,
+  classGroup: z.enum(ADMISSION_TEST_CLASS_GROUPS, {
+    message: "Please select a class group.",
+  }),
+  mode: z.enum(["Online", "Offline"], {
+    message: "Please choose Online or Offline mode.",
+  }),
+  pincode: z
+    .string()
+    .trim()
+    .regex(/^[1-9]\d{5}$/, "Please enter a valid 6-digit Indian pincode."),
+  testDate: z.string().trim().max(80).optional(),
+  consent: z.boolean().refine((v) => v === true, {
+    message: "Parent / guardian consent is required to book the test.",
+  }),
+  // Hidden honeypot — real users leave this empty
+  website: z.string().max(0).optional(),
+});
+
+export type AdmissionTestInput = z.input<typeof admissionTestSchema>;
+export type AdmissionTestData = z.output<typeof admissionTestSchema>;

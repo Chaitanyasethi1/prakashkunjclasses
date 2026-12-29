@@ -314,3 +314,54 @@ export const CHATBOT_CONFIG = {
  * Only add real verified URLs here; empty array renders zero social icons in Footer.
  */
 export const SOCIAL_LINKS: { label: string; href: string; id: "instagram" | "youtube" | "facebook" }[] = [];
+
+export type AdmissionTestClassGroup =
+  | "VI–VIII"
+  | "IX–X"
+  | "XI–XII Science"
+  | "XI–XII Commerce";
+
+export type AdmissionTestConfig = {
+  enabled: boolean; // Admin can switch the entire section off
+  tagEn: string;
+  tagHi: string;
+  headlineEn: string;
+  headlineHi: string;
+  sublineEn: string;
+  sublineHi: string;
+  chipsEn: string[];
+  chipsHi: string[];
+  originalPrice: string; // e.g. "₹299" — struck through
+  finalPrice: string; // e.g. "₹0 (FREE)"
+  testDates: string[]; // Admin sets real dates (e.g. "Sun, 10 Jan 2027 · 10:00 AM"); empty by default
+  classGroups: AdmissionTestClassGroup[];
+  modes: ("Online" | "Offline")[];
+  ctaLabelEn: string;
+  ctaLabelHi: string;
+};
+
+/**
+ * Editable default config for the top-of-home "Book Your Test" section.
+ * Overridable from Firestore `settings/admission_test` in the Admin portal (Phase 4).
+ * Honesty rule: zero scholarship percentages, zero student counts, zero invented dates.
+ */
+export const ADMISSION_TEST_CONFIG: AdmissionTestConfig = {
+  enabled: true,
+  tagEn: "Admission Test 2027",
+  tagHi: "एडमिशन टेस्ट 2027",
+  headlineEn: "Apna level jaano. Book Your Test",
+  headlineHi: "अपना लेवल जानो। टेस्ट बुक करें",
+  sublineEn:
+    "A short diagnostic paper in Avantika, Rohini Sector-1 (or online) to understand where your basics stand before the new session.",
+  sublineHi:
+    "नए सत्र से पहले अपनी तैयारी समझने के लिए एक सरल टेस्ट — अवंतिका, रोहिणी सेक्टर-1 में या ऑनलाइन।",
+  chipsEn: ["Class VI–XII", "Online & Offline", "Maths / Science / Accounts"],
+  chipsHi: ["कक्षा 6–12", "ऑनलाइन व ऑफ़लाइन", "गणित / विज्ञान / अकाउंट्स"],
+  originalPrice: "₹299",
+  finalPrice: "₹0 (FREE)",
+  testDates: [],
+  classGroups: ["VI–VIII", "IX–X", "XI–XII Science", "XI–XII Commerce"],
+  modes: ["Online", "Offline"],
+  ctaLabelEn: "Book Free Test",
+  ctaLabelHi: "फ्री टेस्ट बुक करें",
+};

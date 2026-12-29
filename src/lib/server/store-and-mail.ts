@@ -26,7 +26,7 @@ export function checkRateLimit(
   return { allowed: true, retryAfterSec: 0 };
 }
 
-export function generateRefCode(prefix: "PK" | "PKR"): string {
+export function generateRefCode(prefix: "PK" | "PKR" | "PKT"): string {
   const d = new Date();
   const datePart = [
     d.getFullYear(),
@@ -35,6 +35,29 @@ export function generateRefCode(prefix: "PK" | "PKR"): string {
   ].join("");
   const rand = crypto.randomBytes(2).toString("hex").toUpperCase();
   return `${prefix}-${datePart}-${rand}`;
+}
+
+/**
+ * Deterministic SHA-256 key for duplicate booking checks (name + mobile) without exposing raw PII.
+ */
+export function computeBookingDedupeKey(fullName: string, phone: string): string {
+  const normalizedName = fullName.trim().toLowerCase().replace(/\s+/g, " ");
+  const normalizedPhone = phone.replace(/\D/g, "");
+  return crypto
+    .createHash("sha256")
+    .update(`${normalizedName}|${normalizedPhone}`)
+    .digest("hex")
+    .slice(0, 32);
+}
+
+const localTestBookingKeys = new Set<string>();
+
+export function hasLocalBookingKey(dedupeKey: string): boolean {
+  return localTestBookingKeys.has(dedupeKey);
+}
+
+export function rememberLocalBookingKey(dedupeKey: string): void {
+  localTestBookingKeys.add(dedupeKey);
 }
 
 export function getClientIp(req: Request): string {
@@ -56,10 +79,10 @@ function toFirestoreValue(v: unknown): Record<string, unknown> {
  * Requires Firestore rules permitting create on `enquiries` / `registrations` (see firestore.rules).
  */
 export async function savePublicRecordToFirestore(
-  collection: "enquiries" | "registrations",
+  collection: "enquiries" | "registrations" | "test_bookings" | "test_booking_keys",
   docId: string,
   payload: Record<string, unknown>
-): Promise<{ saved: boolean; error?: string }> {
+): Promise<{ saved: boolean; duplicate?: boolean; error?: string }> {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
   if (!projectId || !apiKey) {
@@ -84,6 +107,9 @@ export async function savePublicRecordToFirestore(
       body: JSON.stringify({ fields }),
       cache: "no-store",
     });
+    if (res.status === 409) {
+      return { saved: false, duplicate: true, error: "Duplicate record already exists" };
+    }
     if (!res.ok) {
       return { saved: false, error: `Firestore HTTP ${res.status}` };
     }

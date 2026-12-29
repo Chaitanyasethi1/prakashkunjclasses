@@ -14,7 +14,15 @@ Last updated: 2026-12-29
 - **Phase 8 — Hardening, full testing, deployment:** Not started
 
 ## Decisions & Changes Logged
-- **2026-12-29 — Add-On Spec Implemented & Visually Verified:**
+- **2026-12-29 — Book Your Test Section Added & Verified:**
+  - Added `BookYourTestSection.tsx` at the top of the home page (directly under Header, above `BannerCarousel`).
+  - Left panel: `"Admission Test 2027"` tag, `"Apna level jaano. Book Your Test"` `<h1>`, notebook chips (`Class VI–XII`, `Online & Offline`, `Maths / Science / Accounts`), zero scholarship percentages or fake counts.
+  - Right form: price ribbon (`₹299` struck through, `₹0 (FREE)`), student name, 10-digit mobile, class group (`VI–VIII`, `IX–X`, `XI–XII Science`, `XI–XII Commerce`), Online/Offline mode, 6-digit pincode, parent consent + Terms link, `"Book Free Test"` disabled until valid.
+  - Mobile order: form first, compact left panel below.
+  - Header button `"Book Your Test"` smoothly scrolls to `/#book-your-test`. `AnnouncementPopup` blocked while filling via `window.__pkFillingTestForm` + active input check.
+  - Backend `/api/test-bookings` validates with Zod, rate-limits, checks honeypot, blocks duplicate `name + mobile` bookings (`HTTP 409` via atomic `test_booking_keys/{sha256}` doc + local process fallback), saves to `test_bookings`, emails `pankumar185@gmail.com` via Resend, returns booking ref `PKT-...`.
+  - Admin controls: `ADMISSION_TEST_CONFIG` (`enabled`, `originalPrice`, `finalPrice`, `testDates`) + Firestore `settings/admission_test` public-read config + secret-gated `/api/admin/test-bookings` (`HTTP 401` without `ADMIN_API_SECRET`) ready for Phase 4 Admin UI/CSV export.
+  - **Add-On Spec Implemented & Visually Verified:**
   - Saved `docs/ADDON-SPEC.md`.
   - Replaced static hero with full-width `BannerCarousel.tsx` (5 starter slides, separate desktop & mobile artwork, real HTML text, 5s auto-advance, pause on hover/touch, swipe, arrows, dots, `ArrowLeft`/`ArrowRight` keyboard nav). Added custom 16:9 deep-navy gouache artwork (`public/images/banner-classes-wide.jpg`) for Slide 3 and chalkboard-green artwork (`public/images/banner-science-wide.jpg`) for Slide 2; mobile layout cleanly frames artwork above the reading panel so faces are never obscured.
   - Upgraded `Header.tsx` with two-column `"All Courses"` mega menu (hover delay, click, Escape keyboard close, mobile tap accordion).

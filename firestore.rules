@@ -22,6 +22,29 @@ service cloud.firestore {
       allow read, update, delete: if false; // Admin SDK / Phase 3 role-gated claims only
     }
 
+    // Admission test bookings: create-only with consent enforced and status forced to 'Booked'
+    match /test_bookings/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'refCode', 'fullName', 'phone', 'classGroup', 'mode', 'pincode',
+          'consent', 'dedupeKey', 'status', 'createdAt'
+        ])
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'Booked';
+      allow read, update, delete: if false; // Admin SDK / Phase 3 role-gated claims only
+    }
+
+    // Atomic duplicate-booking lock keyed by sha256(normalized name + mobile)
+    match /test_booking_keys/{dedupeKey} {
+      allow create: if request.resource.data.keys().hasAll(['refCode', 'createdAt']);
+      allow read, update, delete: if false;
+    }
+
+    // Non-PII public config editable by admin (enabled, price ribbon, test dates)
+    match /settings/admission_test {
+      allow read: if true;
+      allow write: if false; // Admin SDK / Phase 3 role-gated claims only
+    }
+
     // Everything else denied by default until Phase 3 RBAC rules are deployed
     match /{document=**} {
       allow read, write: if false;

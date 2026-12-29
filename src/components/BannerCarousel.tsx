@@ -138,13 +138,13 @@ export function BannerCarousel({
               >
                 {lang === "hi" ? current.eyebrowHi : current.eyebrowEn}
               </p>
-              <h1
+              <h2
                 className={`mt-2 font-display text-3xl font-bold leading-[1.1] tracking-tight lg:text-[42px] ${
                   isLight ? "text-ink" : "text-paper"
                 }`}
               >
                 {lang === "hi" ? current.titleHi : current.titleEn}
-              </h1>
+              </h2>
               <p
                 className={`mt-2.5 max-w-xl text-sm leading-relaxed lg:text-[15.5px] ${
                   isLight ? "text-graphite" : "text-paper/85"
@@ -214,13 +214,13 @@ export function BannerCarousel({
           >
             {lang === "hi" ? current.eyebrowHi : current.eyebrowEn}
           </p>
-          <h1
+          <h2
             className={`mt-1.5 font-display text-[26px] font-bold leading-[1.12] ${
               isLight ? "text-ink" : "text-paper"
             }`}
           >
             {lang === "hi" ? current.titleHi : current.titleEn}
-          </h1>
+          </h2>
           <p
             className={`mt-2 text-sm leading-relaxed ${
               isLight ? "text-graphite" : "text-paper/85"

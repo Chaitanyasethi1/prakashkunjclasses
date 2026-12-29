@@ -98,6 +98,17 @@ export function Header() {
     closeTimeout.current = setTimeout(() => setMenuOpen(false), 180);
   };
 
+  const handleBookTestClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileOpen(false);
+    if (pathname === "/") {
+      const el = document.getElementById("book-your-test");
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  };
+
   const activeMega = MEGA_ITEMS.find((m) => m.key === activeKey) ?? MEGA_ITEMS[1];
 
   return (
@@ -132,7 +143,7 @@ export function Header() {
 
           {/* Desktop Index Nav */}
           <nav
-            className="hidden lg:flex items-center gap-3.5 xl:gap-5"
+            className="hidden lg:flex items-center gap-2.5 xl:gap-4"
             aria-label="Primary navigation"
           >
             {/* "All Courses" two-column Mega Menu */}
@@ -275,13 +286,21 @@ export function Header() {
             ))}
           </nav>
 
-          {/* Right Action Cluster: हिन्दी + Offline Portal + Sign In + Sign Up */}
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {/* Right Action Cluster: Book Your Test + हिन्दी + Offline Portal + Sign In + Sign Up */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Link
+              href="/#book-your-test"
+              onClick={handleBookTestClick}
+              className="hidden md:inline-flex h-8.5 items-center whitespace-nowrap border-2 border-ink bg-marigold px-2.5 text-[12px] font-bold text-ink shadow-[2px_2px_0_#061B3A] transition-transform hover:-translate-y-0.5 xl:px-3 xl:text-[12.5px]"
+            >
+              {lang === "hi" ? "टेस्ट बुक करें" : "Book Your Test"}
+            </Link>
+
             <button
               type="button"
               onClick={toggleLang}
               aria-label={lang === "en" ? "Switch to Hindi" : "Switch to English"}
-              className="whitespace-nowrap border border-ink/35 bg-paper-warm px-2.5 py-1.5 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-sticky"
+              className="whitespace-nowrap border border-ink/35 bg-paper-warm px-2 py-1.5 font-mono text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-sticky"
             >
               {lang === "en" ? "हिन्दी" : "EN"}
             </button>
@@ -290,21 +309,21 @@ export function Header() {
 
             <Link
               href="/offline-portal"
-              className="hidden lg:inline-flex items-center whitespace-nowrap border-b-2 border-brand-sky px-1.5 py-1 text-[12.5px] font-semibold text-ink transition-colors hover:text-brand-blue xl:text-[13px]"
+              className="hidden xl:inline-flex items-center whitespace-nowrap border-b-2 border-brand-sky px-1 py-1 text-[12.5px] font-semibold text-ink transition-colors hover:text-brand-blue"
             >
-              {lang === "hi" ? "ऑफ़लाइन पोर्टल" : "Offline Student Portal"}
+              {lang === "hi" ? "ऑफ़लाइन पोर्टल" : "Offline Portal"}
             </Link>
 
             <Link
               href="/login"
-              className="hidden lg:inline-flex h-8.5 items-center whitespace-nowrap border border-ink/40 bg-paper px-3 text-[12.5px] font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue xl:text-[13px]"
+              className="hidden lg:inline-flex h-8.5 items-center whitespace-nowrap border border-ink/40 bg-paper px-2.5 text-[12px] font-semibold text-ink transition-colors hover:border-brand-blue hover:text-brand-blue xl:text-[12.5px]"
             >
               {lang === "hi" ? "साइन इन" : "Sign In"}
             </Link>
 
             <Link
               href="/signup"
-              className="hidden sm:inline-flex h-8.5 items-center whitespace-nowrap border-2 border-ink bg-ink px-3.5 text-[12.5px] font-bold text-paper shadow-[2px_2px_0_#0078D7] transition-transform hover:-translate-y-0.5 hover:bg-brand-blue hover:border-brand-blue xl:text-[13px]"
+              className="hidden sm:inline-flex h-8.5 items-center whitespace-nowrap border-2 border-ink bg-ink px-3 text-[12px] font-bold text-paper shadow-[2px_2px_0_#0078D7] transition-transform hover:-translate-y-0.5 hover:bg-brand-blue hover:border-brand-blue xl:text-[12.5px]"
             >
               {lang === "hi" ? "साइन अप" : "Sign Up"}
             </Link>
@@ -383,6 +402,13 @@ export function Header() {
 
               <div className="grid grid-cols-2 gap-2 border-t border-ink/15 pt-3">
                 <Link
+                  href="/#book-your-test"
+                  onClick={handleBookTestClick}
+                  className="col-span-2 flex h-10 items-center justify-center border-2 border-ink bg-marigold text-sm font-bold text-ink shadow-[2px_2px_0_#061B3A]"
+                >
+                  {lang === "hi" ? "फ्री टेस्ट बुक करें" : "Book Your Test (Free)"}
+                </Link>
+                <Link
                   href="/login"
                   className="flex h-10 items-center justify-center border border-ink bg-paper text-sm font-semibold text-ink"
                 >
@@ -396,7 +422,7 @@ export function Header() {
                 </Link>
                 <Link
                   href="/offline-portal"
-                  className="col-span-2 flex h-10 items-center justify-center border-2 border-ink bg-marigold text-sm font-bold text-ink"
+                  className="col-span-2 flex h-10 items-center justify-center border border-ink/40 bg-paper-warm text-sm font-bold text-ink"
                 >
                   {lang === "hi" ? "ऑफ़लाइन छात्र पोर्टल (Student ID)" : "Offline Student Portal (Student ID)"}
                 </Link>

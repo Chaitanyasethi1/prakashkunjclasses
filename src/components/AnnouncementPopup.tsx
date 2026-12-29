@@ -33,7 +33,10 @@ export function AnnouncementPopup() {
     }
 
     const timer = window.setTimeout(() => {
-      // Never interrupt a user filling out a form!
+      // Never interrupt a user filling out a form (including Book Your Test)!
+      if ((window as Window & { __pkFillingTestForm?: boolean }).__pkFillingTestForm) {
+        return;
+      }
       const activeTag = document.activeElement?.tagName;
       if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT") {
         return;

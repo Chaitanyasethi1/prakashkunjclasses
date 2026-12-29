@@ -21,6 +21,7 @@ import {
 } from "@/config/courses";
 import { SITE_CONFIG, buildWhatsAppUrl, getDemoCtaLabel } from "@/config/site";
 import { useLanguage } from "./LanguageProvider";
+import { BookYourTestSection } from "./BookYourTestSection";
 import { BannerCarousel } from "./BannerCarousel";
 import {
   AccountsSketchSvg,
@@ -164,7 +165,12 @@ export function HomeClient() {
   return (
     <div className="overflow-x-clip bg-paper text-ink">
       {/* =================================================================
-          1. FULL-WIDTH HOME BANNER CAROUSEL (directly under header)
+          0. BOOK YOUR TEST (Directly under header, above banner carousel)
+      ================================================================== */}
+      <BookYourTestSection />
+
+      {/* =================================================================
+          1. FULL-WIDTH HOME BANNER CAROUSEL
       ================================================================== */}
       <BannerCarousel />
 
