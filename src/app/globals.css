@@ -1,26 +1,196 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Harmonized with real Prakash Kunj logo (#061B3A navy, #0052A3 cobalt, #0078D7 sky)
+     + warm Indian school notebook craft (#FBF7EC paper, #1F4D3A chalkboard, #D64533 red pen, #FFB000 marigold) */
+  --color-ink: #061B3A;
+  --color-ink-deep: #041229;
+  --color-brand-blue: #0052A3;
+  --color-brand-sky: #0078D7;
+  --color-marigold: #FFB000;
+  --color-marigold-light: #FFC847;
+  --color-red-pen: #D64533;
+  --color-margin-red: #D64533;
+  --color-chalkboard: #1F4D3A;
+  --color-chalkboard-dark: #16392A;
+  --color-paper: #FBF7EC;
+  --color-paper-warm: #F2EEE4;
+  --color-paper-edge: #E1DCD0;
+  --color-rule: #C2D3E6;
+  --color-graph: #CDDCEB;
+  --color-chalk: #F5F1E6;
+  --color-graphite: #405069;
+  --color-sticky: #FBF0A6;
+
+  /* Compatibility aliases */
+  --color-navy: #061B3A;
+  --color-navy-deep: #041229;
+  --color-navy-soft: #0052A3;
+  --color-sun: #FFB000;
+  --color-sun-light: #FFC847;
+  --color-sun-deep: #CC8C00;
+  --color-gold: #0052A3;
+  --color-gold-soft: #C2D3E6;
+  --color-sky: #E7F0F9;
+  --color-sky-soft: #F1F5FA;
+  --color-sky-deep: #C2D3E6;
+  --color-cream: #FBF7EC;
+  --color-cream-warm: #F2EEE4;
+  --color-muted: #405069;
+
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-devanagari), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-hindi: var(--font-devanagari), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --ink: #061B3A;
+  --ink-deep: #041229;
+  --brand-blue: #0052A3;
+  --brand-sky: #0078D7;
+  --marigold: #FFB000;
+  --red-pen: #D64533;
+  --chalkboard: #1F4D3A;
+  --paper: #FBF7EC;
+  --paper-warm: #F2EEE4;
+  --sticky: #FBF0A6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 45, "WONK" 0;
+}
+
+html[lang="hi"] body,
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .font-display {
+  font-family: var(--font-hindi);
+}
+
+/* Keyboard focus visibility */
+:focus-visible {
+  outline: 2px solid var(--red-pen);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   AUTHENTIC INDIAN SCHOOL NOTEBOOK PAPER TEXTURES (zero glassmorphism!)
+====================================================================== */
+
+.ruled-paper {
+  background-color: #FBF7EC;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(19, 35, 90, 0.12) 31px,
+    rgba(19, 35, 90, 0.12) 32px
+  );
+  background-position: 0 18px;
+}
+
+.graph-sheet {
+  background-color: #F6F2E4;
+  background-image:
+    linear-gradient(to right, rgba(31, 77, 58, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 77, 58, 0.11) 1px, transparent 1px),
+    linear-gradient(to right, rgba(31, 77, 58, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 77, 58, 0.2) 1px, transparent 1px);
+  background-size: 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+}
+
+.chalkboard {
+  background-color: #1F4D3A;
+  color: #F5F1E6;
+}
+
+.paper-fiber {
+  position: relative;
+}
+
+.paper-fiber::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.sticky-note {
+  background-color: #FBF0A6;
+  box-shadow:
+    3px 4px 0 rgba(19, 35, 90, 0.08),
+    0 12px 20px -14px rgba(19, 35, 90, 0.28);
+}
+
+.masking-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 220, 184, 0.78) 0%,
+    rgba(244, 236, 210, 0.9) 50%,
+    rgba(226, 212, 172, 0.76) 100%
+  );
+  border-top: 1px solid rgba(160, 142, 100, 0.25);
+  border-bottom: 1px solid rgba(160, 142, 100, 0.25);
+  box-shadow: 0 2px 3px rgba(19, 35, 90, 0.08);
+}
+
+.paper-shadow {
+  box-shadow: 4px 5px 0 rgba(19, 35, 90, 0.1);
+}
+
+.paper-shadow-lg {
+  box-shadow: 6px 7px 0 rgba(19, 35, 90, 0.14);
+}
+
+/* Compatibility aliases */
+.shadow-editorial { box-shadow: 4px 5px 0 rgba(19, 35, 90, 0.09); }
+.shadow-editorial-lg { box-shadow: 6px 7px 0 rgba(19, 35, 90, 0.13); }
+.shadow-sun-glow { box-shadow: 3px 3px 0 rgba(19, 35, 90, 0.9); }
+.paper-grain { position: relative; }
+.paper-grain-dark { position: relative; }
+.graph-paper {
+  background-image:
+    linear-gradient(to right, rgba(31, 77, 58, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 77, 58, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #ffffff !important; color: #13235A !important; }
+  .print-planner { box-shadow: none !important; border: 1px solid #13235A !important; padding: 20px !important; margin: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

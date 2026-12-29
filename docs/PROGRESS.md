@@ -1,0 +1,48 @@
+# Prakash Kunj Education Institute — Progress Log
+
+Last updated: 2026-12-29
+
+## Status by Phase
+- **Phase 1 — Design system, 3D intro, Home page:** **DONE — awaiting user approval to start Phase 2**
+- **Phase 2 — Remaining public pages, enquiries, SEO:** Not started
+- **Phase 3 — Schema, RLS, authentication, approvals:** Not started
+- **Phase 4 — Admin portal:** Not started
+- **Phase 5 — Teacher portal, attendance, offline students:** Not started
+- **Phase 6 — Homework, marks, syllabus, materials, student portal:** Not started
+- **Phase 7 — Live classes, notifications, PWA, fees:** Not started
+- **Phase 8 — Hardening, full testing, deployment:** Not started
+
+## Decisions & Changes Logged
+- **2026-12-29 — Single-row Header:** Removed the top bar above the masthead at owner's request; `Offline Student Portal`, `Sign In`, and `Sign Up` now sit neatly inline beside the `हिन्दी` toggle on desktop (and inside the drawer on mobile).
+- **2026-12-29 — Backend switched to Firebase (`prakash-kunj`):** Owner provided Firebase web config (`projectId: prakash-kunj`). Installed `firebase` SDK, stored config in gitignored `.env.local`, updated `.env.example`, and created guarded `src/lib/firebase/client.ts` (`auth`, `db`, `storage`, and opt-in public-only `initPublicAnalytics` kept off in student/teacher/admin portals). Phase 3 will use Firebase Auth + Firestore + Storage + Security Rules.
+- **2026-12-29 — Official Logo & Harmonized Palette:** Owner uploaded official *PrakashKunj Classes* logo (`public/images/prakash-kunj-logo.jpg`). Integrated it into Header (`mix-blend-multiply` on paper), Footer, 3D Intro badge, `/login`, `/signup`, `/offline-portal`, and updated `src/app/icon.svg`. Harmonized tokens to logo colors: Deep Navy `#061B3A`, Cobalt Blue `#0052A3`, Sky Ribbon Blue `#0078D7`, paired with warm Paper `#FBF7EC`, Chalkboard `#1F4D3A`, Red Pen `#D64533`, and Marigold `#FFB000`.
+- **Note for Owner:** Logo reads *"Class 6–12 | Foundation | CUET | Govt. Exams"*. Confirm whether Foundation, CUET, and Govt. Exams batches should be added to the public course pages in Phase 2.
+
+## Phase 1 Deliverables & Verified Test Results
+- Saved Master Spec verbatim to `docs/SPEC.md`, plan to `docs/PLAN.md`, progress log to `docs/PROGRESS.md`, and `.env.example`.
+- Exact Master Spec Section 4 tokens applied in `src/app/globals.css`: Ink `#13235A`, Marigold `#FFB000`, Red pen `#D64533`, Chalkboard `#1F4D3A`, Paper `#FBF7EC`; `Fraunces`, `Inter`, `Noto Sans Devanagari`.
+- Header includes **Offline Student Portal**, **Sign In**, **Sign Up**, Courses index dropdown, EN/HI toggle; mobile sticky bar has Call, WhatsApp, Directions.
+- 3D dawn notebook intro (`NotebookIntro3D.tsx` + `IntroGate.tsx`): wall-clock synced (`performance.now()`), continuous `CatmullRomCurve3` glide, fluttering pages, painted dawn sky, Skip button, once per session, static fallback (`dawn-notebook-still.jpg`), headline/Call never wait for 3D.
+- Subtle persistent 3D Hero notebook element (`HeroNotebookAccent3D.tsx`) reacts to pointer & scroll.
+- **Lazy-loaded 3D bundle size measured from `.next/static/chunks`:** `913.1 KB raw` / `238.6 KB gzip` (under 1.5 MB target!).
+- Full 12-section Home page built in exact Master Spec Section 6 order with zero glassmorphism, zero purple/blue gradients, zero floating chips, zero rows of 3 identical cards, zero emoji, zero icons in circles.
+- **Checks run and passed:**
+  - `npx tsc --noEmit` — exit 0
+  - `npm run lint` — exit 0 (0 errors, 0 warnings)
+  - `npm run build` — 19/19 static routes generated cleanly
+  - Route HTTP status check — 15/15 routes return `200`, missing route returns `404`
+  - Viewport overflow & console error check (production `next start`):
+    - `360×800`: `sw=360`, `overflow=false`, `brokenImgs=0`, `errors=0`
+    - `390×844`: `sw=390`, `overflow=false`, `brokenImgs=0`, `errors=0`
+    - `768×1024`: `sw=768`, `overflow=false`, `brokenImgs=0`, `errors=0`
+    - `1440×900`: `sw=1440`, `overflow=false`, `brokenImgs=0`, `errors=0`
+
+## Open Questions for Owner (Pankaj Kumar)
+1. **Class XI–XII Science subjects:** Confirm active subjects among Physics, Chemistry, Biology (and Core vs Applied Maths).
+2. **Batch timings & fee structure:** Exact timings/days per class group, and whether fee status is visible to students by default.
+3. **Demo wording:** Keep `"Book Demo"` or enable `"Free Demo"` (`SITE_CONFIG.features.showFreeDemo`).
+4. **How we teach (chalkboard section):** Confirm or revise the 5 draft steps.
+5. **Real photos & results:** Provide authentic classroom/teacher photos and verified student results (with written parental consent) before enabling Gallery/Results.
+6. **Exam countdown dates:** Provide target CBSE/school exam dates for the Study Corner countdown.
+7. **Phase 3 credentials:** Confirm production domain name, separate dev & prod Supabase projects, Sentry DSN, and Vercel account.
+8. **Legal review:** Have a qualified professional review Privacy Policy (India DPDP rules for children's data) and Terms before launch.
