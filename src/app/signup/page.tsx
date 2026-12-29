@@ -16,8 +16,8 @@ export default function SignUpPage() {
         <div className="relative border-2 border-ink bg-paper p-7 paper-shadow-lg">
           <TapeStrip className="absolute -top-3 right-8 rotate-6" />
           <div className="mb-4 flex items-center gap-3">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden bg-paper">
-              <Image src="/images/prakash-kunj-logo.jpg" alt="Prakash Kunj Classes logo" fill sizes="48px" className="object-contain mix-blend-multiply" />
+            <div className="relative h-12 w-12 shrink-0">
+              <Image src="/images/prakash-kunj-mark.png" alt="Prakash Kunj logo" fill sizes="48px" className="object-contain" />
             </div>
             <span className="font-mono text-[10.5px] uppercase tracking-widest text-brand-blue">
               Prakash Kunj Education Institute

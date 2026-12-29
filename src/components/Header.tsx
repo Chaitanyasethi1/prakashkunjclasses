@@ -37,20 +37,20 @@ export function Header() {
       {/* Single clean school-register masthead row — portal buttons right beside हिन्दी */}
       <div className="border-b border-red-pen/45">
         <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:px-5 lg:px-6 xl:px-8">
-          {/* Brand with real Prakash Kunj logo */}
+          {/* Brand with clean icon-only transparent logo mark */}
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5"
             aria-label={SITE_CONFIG.name}
           >
-            <div className="relative h-11 w-11 shrink-0 overflow-hidden bg-paper sm:h-12 sm:w-12">
+            <div className="relative h-11 w-11 shrink-0 sm:h-12 sm:w-12">
               <Image
-                src="/images/prakash-kunj-logo.jpg"
-                alt="Prakash Kunj Classes logo"
+                src="/images/prakash-kunj-mark.png"
+                alt="Prakash Kunj logo"
                 fill
                 priority
                 sizes="48px"
-                className="object-contain mix-blend-multiply"
+                className="object-contain"
               />
             </div>
             <div className="leading-[1.15]">
