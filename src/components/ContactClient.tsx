@@ -6,7 +6,7 @@ import { ArrowLeft, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucid
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 import { useLanguage } from "./LanguageProvider";
 import { HandUnderline, SunRayDivider } from "./SunMotif";
-import { MultiStepEnquiryForm } from "./EnquiryForm";
+import { WriteToUsForm } from "./WriteToUsForm";
 
 export function ContactClient() {
   const { lang } = useLanguage();
@@ -43,12 +43,12 @@ export function ContactClient() {
       <section className="bg-cream py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            {/* Multi-step Form */}
+            {/* Write to Us validated form */}
             <div className="lg:col-span-7">
-              <h2 className="mb-4 font-display text-2xl font-extrabold text-navy">
-                {lang === "hi" ? "व्हाट्सएप पर त्वरित पूछताछ भेजें" : "Start a WhatsApp enquiry"}
+              <h2 className="mb-4 font-display text-2xl font-extrabold text-ink">
+                {lang === "hi" ? "हमें लिखें (Write to Us)" : "Write to Us"}
               </h2>
-              <MultiStepEnquiryForm />
+              <WriteToUsForm />
             </div>
 
             {/* Direct Info */}

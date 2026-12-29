@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public Write-to-Us queries: create-only, NO public reads/lists/updates/deletes!
+    match /enquiries/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'refCode', 'name', 'phone', 'className', 'subject', 'message', 'consent', 'status', 'createdAt'
+        ])
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'New';
+      allow read, update, delete: if false; // Admin SDK / Phase 3 role-gated claims only
+    }
+
+    // Online student registrations: create-only with status forced to 'pending'
+    match /registrations/{docId} {
+      allow create: if request.resource.data.keys().hasAll([
+          'refCode', 'studentName', 'dob', 'className', 'subjects', 'school', 'mode',
+          'parentName', 'parentPhone', 'address', 'parentalConsent', 'status', 'createdAt'
+        ])
+        && request.resource.data.parentalConsent == true
+        && request.resource.data.status == 'pending';
+      allow read, update, delete: if false; // Admin SDK / Phase 3 role-gated claims only
+    }
+
+    // Everything else denied by default until Phase 3 RBAC rules are deployed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

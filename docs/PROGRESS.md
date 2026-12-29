@@ -3,7 +3,8 @@
 Last updated: 2026-12-29
 
 ## Status by Phase
-- **Phase 1 — Design system, 3D intro, Home page:** **DONE — awaiting user approval to start Phase 2**
+- **Phase 1 — Design system, Home page (3D removed for zero lag):** **DONE**
+- **Add-On Spec — Banner carousel, All Courses mega menu, Popup, Prakash Sahayak chatbot, Footer, Write to Us & 3-step Registration:** **DONE — awaiting user approval for Phase 2 & external Firebase/Resend setup**
 - **Phase 2 — Remaining public pages, enquiries, SEO:** Not started
 - **Phase 3 — Schema, RLS, authentication, approvals:** Not started
 - **Phase 4 — Admin portal:** Not started
@@ -13,6 +14,17 @@ Last updated: 2026-12-29
 - **Phase 8 — Hardening, full testing, deployment:** Not started
 
 ## Decisions & Changes Logged
+- **2026-12-29 — Add-On Spec Implemented & Visually Verified:**
+  - Saved `docs/ADDON-SPEC.md`.
+  - Replaced static hero with full-width `BannerCarousel.tsx` (5 starter slides, separate desktop & mobile artwork, real HTML text, 5s auto-advance, pause on hover/touch, swipe, arrows, dots, `ArrowLeft`/`ArrowRight` keyboard nav). Added custom 16:9 deep-navy gouache artwork (`public/images/banner-classes-wide.jpg`) for Slide 3 and chalkboard-green artwork (`public/images/banner-science-wide.jpg`) for Slide 2; mobile layout cleanly frames artwork above the reading panel so faces are never obscured.
+  - Upgraded `Header.tsx` with two-column `"All Courses"` mega menu (hover delay, click, Escape keyboard close, mobile tap accordion).
+  - Added `AnnouncementPopup.tsx` (8s delay, once/session, off by default, skipped on portals & focused inputs).
+  - Added rule-based `PrakashSahayak.tsx` chatbot (original inline SVG robot mascot, 15s one-time greeting, 10 preset topics, keyword match, honest unknown answers for timings/fees, clears mobile sticky bar).
+  - Added `WriteToUsForm.tsx` (`/api/enquiries`) and 3-step `RegistrationForm.tsx` (`/api/registrations`) with Zod validation (10-digit Indian mobile, optional email, length limits, honeypot, IP rate limit, consent, ref codes `PK-`/`PKR-`).
+  - Rebuilt `Footer.tsx` as exact 4 columns (logo/desc + PWA `Install as app`, Explore, Support, Contact; zero App Store/Play Store buttons, zero dead social icons, dynamic year, clearance for `Prakash Sahayak`).
+  - Added create-only `firestore.rules` for `enquiries` and `registrations`. Removed unused `NotebookHero.tsx`. Switched `RegistrationForm.tsx` to `useWatch` for 0 ESLint warnings.
+  - **Checks run and passed:** `npx tsc --noEmit` (exit 0), `npm run lint` (0 errors, 0 warnings), `npm run build` (21/21 routes built), headless Chrome screenshots across `360px`, `768px`, and `1440px` (`overflow: false`, `brokenImgs: 0`, `errors: 0`), `ArrowRight` carousel keyboard check passed.
+  - **Honest External Service Status:** `/api/enquiries` and `/api/registrations` return `HTTP 400` on invalid/empty input and `HTTP 200` with `refCode` on valid input, reporting `saved: false` (`Firestore HTTP 404` — `(default)` database not yet created/rules deployed in `prakash-kunj`) and `emailStatus: "not_configured"` (`RESEND_API_KEY` and verified `RESEND_FROM_EMAIL` domain not yet added).
 - **2026-12-29 — Single-row Header:** Removed the top bar above the masthead at owner's request; `Offline Student Portal`, `Sign In`, and `Sign Up` now sit neatly inline beside the `हिन्दी` toggle on desktop (and inside the drawer on mobile).
 - **2026-12-29 — Backend switched to Firebase (`prakash-kunj`):** Owner provided Firebase web config (`projectId: prakash-kunj`). Installed `firebase` SDK, stored config in gitignored `.env.local`, updated `.env.example`, and created guarded `src/lib/firebase/client.ts` (`auth`, `db`, `storage`, and opt-in public-only `initPublicAnalytics` kept off in student/teacher/admin portals). Phase 3 will use Firebase Auth + Firestore + Storage + Security Rules.
 - **2026-12-29 — Official Logo & Harmonized Palette:** Owner uploaded official *PrakashKunj Classes* logo (`public/images/prakash-kunj-logo.jpg`). Created crisp transparent icon-only PNG mark (`public/images/prakash-kunj-mark.png`) with the tiny bottom text cropped out for Header & auth pages (zero duplicate text, zero box edge); full logo remains in Footer white badge. Harmonized tokens: Deep Navy `#061B3A`, Cobalt Blue `#0052A3`, Sky Ribbon Blue `#0078D7`, Paper `#FBF7EC`, Chalkboard `#1F4D3A`, Red Pen `#D64533`, Marigold `#FFB000`.

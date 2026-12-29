@@ -1,15 +1,44 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Download, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { COURSES } from "@/config/courses";
+import { SOCIAL_LINKS } from "@/config/addon";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 import { useLanguage } from "./LanguageProvider";
 
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+};
+
 export function Footer() {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showInstallHelp, setShowInstallHelp] = useState(false);
+
+  useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+    };
+    window.addEventListener("beforeinstallprompt", handler);
+    return () => window.removeEventListener("beforeinstallprompt", handler);
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      await deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      setDeferredPrompt(null);
+    } else {
+      setShowInstallHelp((v) => !v);
+    }
+  };
+
+  const year = new Date().getFullYear();
   const waHref = buildWhatsAppUrl(
     "Hello Pankaj Sir, I would like to enquire about classes at Prakash Kunj Education Institute."
   );
@@ -17,9 +46,10 @@ export function Footer() {
   return (
     <footer className="border-t-4 border-brand-sky bg-ink text-paper pb-20 md:pb-0 no-print">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand */}
-          <div className="lg:col-span-4">
+        {/* Exact 4-column layout per Add-On Spec */}
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1: Logo & short description + Install as app (NO App Store/Play Store buttons!) */}
+          <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <div className="relative h-14 w-14 shrink-0 overflow-hidden bg-white p-1 border border-brand-sky/60">
                 <Image
@@ -39,20 +69,53 @@ export function Footer() {
                 </p>
               </div>
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/80">
+            <p className="mt-4 text-sm leading-relaxed text-paper/80">
               {lang === "hi"
-                ? "अवंतिका, रोहिणी सेक्टर-1, दिल्ली में कक्षा 6–12 और होम ट्यूशन के लिए सीधी, कॉपी-पेन आधारित पढ़ाई।"
-                : "Class 6–12 tuition and home tuition in Avantika, Rohini Sector-1, Delhi. Taught directly by Pankaj Kumar."}
+                ? "कक्षा 6–12 और होम ट्यूशन के लिए अवंतिका, रोहिणी सेक्टर-1 में सीधी, कॉपी-पेन आधारित पढ़ाई।"
+                : "Class 6–12 coaching and home tuition in Avantika, Rohini Sector-1, Delhi. Taught directly by Pankaj Kumar."}
             </p>
-            <p className="mt-3 font-mono text-[11px] text-marigold-light">
-              {lang === "hi" ? SITE_CONFIG.officeHoursNoteHi : SITE_CONFIG.officeHoursNoteEn}
-            </p>
+
+            {/* Install as app (PWA) */}
+            <div className="mt-5">
+              <button
+                type="button"
+                onClick={handleInstallClick}
+                className="inline-flex h-9 items-center gap-2 border border-marigold bg-transparent px-3.5 text-xs font-bold text-marigold transition-colors hover:bg-marigold hover:text-ink"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{lang === "hi" ? "ऐप की तरह इंस्टॉल करें" : "Install as app"}</span>
+              </button>
+              {showInstallHelp && (
+                <p className="mt-2 max-w-[260px] border border-paper/20 bg-paper/10 p-2 text-[11px] leading-relaxed text-paper/85">
+                  {lang === "hi"
+                    ? "फ़ोन पर ब्राउज़र मेन्यू (⋮ या Share) खोलकर 'Add to Home screen' चुनें।"
+                    : "In your browser menu (⋮ or Share), tap “Add to Home screen” to keep Prakash Kunj one tap away."}
+                </p>
+              )}
+            </div>
+
+            {/* Social icons rendered ONLY if verified links exist in config */}
+            {SOCIAL_LINKS.length > 0 && (
+              <div className="mt-4 flex gap-3 text-xs">
+                {SOCIAL_LINKS.map((s) => (
+                  <a
+                    key={s.id}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-marigold"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Classes */}
-          <div className="lg:col-span-3">
+          {/* Column 2: Explore */}
+          <div>
             <h3 className="border-b border-marigold/45 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-marigold">
-              {t.footer.programmes}
+              {lang === "hi" ? "एक्सप्लोर" : "Explore"}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-paper/85">
               {COURSES.map((course) => (
@@ -64,60 +127,60 @@ export function Footer() {
               ))}
               <li>
                 <Link href="/home-tuition" className="hover:text-marigold hover:underline underline-offset-4">
-                  {t.nav.homeTuition}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Site Index */}
-          <div className="lg:col-span-2">
-            <h3 className="border-b border-marigold/45 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-marigold">
-              {lang === "hi" ? "पृष्ठ सूची" : "Pages"}
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-paper/85">
-              <li>
-                <Link href="/study-corner" className="hover:text-marigold hover:underline underline-offset-4">
-                  {t.nav.studyCorner}
+                  {lang === "hi" ? "होम ट्यूशन" : "Home Tuition"}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-marigold hover:underline underline-offset-4">
-                  {t.nav.about}
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-marigold hover:underline underline-offset-4">
-                  {t.nav.contact}
-                </Link>
-              </li>
-              <li>
-                <Link href="/login" className="hover:text-marigold hover:underline underline-offset-4">
-                  {lang === "hi" ? "साइन इन" : "Sign In"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/offline-portal" className="hover:text-marigold hover:underline underline-offset-4">
-                  {lang === "hi" ? "ऑफ़लाइन पोर्टल" : "Offline Portal"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="hover:text-marigold hover:underline underline-offset-4">
-                  {lang === "hi" ? "गोपनीयता नीति" : "Privacy"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-marigold hover:underline underline-offset-4">
-                  {lang === "hi" ? "नियम व शर्तें" : "Terms"}
+                  {lang === "hi" ? "हमारे बारे में" : "About Us"}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Exact NAP Contact */}
-          <div className="lg:col-span-3">
+          {/* Column 3: Support */}
+          <div>
             <h3 className="border-b border-marigold/45 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-marigold">
-              {t.footer.contact}
+              {lang === "hi" ? "सहायता" : "Support"}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-paper/85">
+              <li>
+                <Link href="/contact#write-to-us" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "हमें लिखें (Write to Us)" : "Write to Us"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/study-corner" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "स्टडी कॉर्नर" : "Study Corner"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/signup" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "छात्र रजिस्ट्रेशन" : "Student Registration"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/offline-portal" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "ऑफ़लाइन छात्र पोर्टल" : "Offline Student Portal"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "गोपनीयता नीति" : "Privacy Policy"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-marigold hover:underline underline-offset-4">
+                  {lang === "hi" ? "नियम व शर्तें" : "Terms of Use"}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Contact */}
+          <div>
+            <h3 className="border-b border-marigold/45 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-marigold">
+              {lang === "hi" ? "संपर्क" : "Contact"}
             </h3>
             <div className="mt-4 space-y-3 text-sm text-paper/85">
               <p className="font-display font-bold text-paper">
@@ -159,8 +222,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-5 font-mono text-[11px] text-paper/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {SITE_CONFIG.name}.</p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-paper/15 pt-5 font-mono text-[11px] text-paper/65 md:flex-row md:items-center md:justify-between md:pr-52">
+          <p>© {year} {SITE_CONFIG.name}.</p>
           <p>No ads. No fabricated ratings, toppers, or stock classroom photos.</p>
         </div>
       </div>

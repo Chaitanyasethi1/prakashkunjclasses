@@ -21,7 +21,7 @@ import {
 } from "@/config/courses";
 import { SITE_CONFIG, buildWhatsAppUrl, getDemoCtaLabel } from "@/config/site";
 import { useLanguage } from "./LanguageProvider";
-import { NotebookHero } from "./NotebookHero";
+import { BannerCarousel } from "./BannerCarousel";
 import {
   AccountsSketchSvg,
   AllSubjectsSketchSvg,
@@ -164,9 +164,9 @@ export function HomeClient() {
   return (
     <div className="overflow-x-clip bg-paper text-ink">
       {/* =================================================================
-          1. INTRO & HERO (Indian school notebook Page 01 + 3D dawn intro)
+          1. FULL-WIDTH HOME BANNER CAROUSEL (directly under header)
       ================================================================== */}
-      <NotebookHero />
+      <BannerCarousel />
 
       {/* =================================================================
           2. COURSE FINDER (Graph-paper sheet, asymmetric layout)
@@ -192,7 +192,7 @@ export function HomeClient() {
                 <p className="mb-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-red-pen">
                   {t.finder.step1}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {COURSE_FINDER_OPTIONS.map((cls) => {
                     const active = finderClassId === cls.id;
                     return (
@@ -203,7 +203,7 @@ export function HomeClient() {
                           setFinderClassId(cls.id);
                           setFinderSubject(cls.subjects[0]);
                         }}
-                        className={`border-2 px-3.5 py-2 font-mono text-xs font-bold transition-colors ${
+                        className={`whitespace-nowrap border-2 px-2.5 py-2 font-mono text-[11.5px] font-bold transition-colors sm:px-3 ${
                           active
                             ? "border-ink bg-ink text-paper shadow-[2px_2px_0_#FFB000]"
                             : "border-ink/35 bg-paper text-ink hover:border-ink hover:bg-sticky/65"

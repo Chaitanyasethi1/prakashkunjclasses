@@ -5,6 +5,8 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
+import { AnnouncementPopup } from "@/components/AnnouncementPopup";
+import { PrakashSahayak } from "@/components/PrakashSahayak";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
@@ -90,6 +92,8 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
           <StickyMobileBar />
+          <AnnouncementPopup />
+          <PrakashSahayak />
         </LanguageProvider>
       </body>
     </html>
