@@ -138,7 +138,7 @@ export function RegistrationForm() {
       `Hello ${SITE_CONFIG.contactPerson}, I submitted a registration (${done.refCode}) for ${done.studentName} (${done.className}, ${done.mode}).`
     );
     return (
-      <div className="border-2 border-ink bg-paper p-7 paper-shadow-lg">
+      <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-chalkboard" />
           <div>
@@ -182,7 +182,7 @@ export function RegistrationForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="border-2 border-ink bg-paper p-6 paper-shadow-lg sm:p-8"
+      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
     >
       {/* Hidden honeypot */}
       <div className="hidden" aria-hidden="true">

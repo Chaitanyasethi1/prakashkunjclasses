@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { ANNOUNCEMENT_CONFIG } from "@/config/addon";
 import { useLanguage } from "./LanguageProvider";
-import { TapeStrip } from "./NotebookMotifs";
 
 const POPUP_SESSION_KEY = "pk-announcement-seen-";
 const PORTAL_PREFIXES = ["/login", "/signup", "/offline-portal", "/admin", "/teacher", "/student"];
@@ -78,9 +77,8 @@ export function AnnouncementPopup() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md border-2 border-ink bg-paper p-6 paper-shadow-lg sm:p-7"
+        className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7"
       >
-        <TapeStrip className="absolute -top-3 left-8 -rotate-6" />
 
         <button
           type="button"

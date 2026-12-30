@@ -80,10 +80,10 @@ export function LearnModesStrip() {
   return (
     <section
       aria-labelledby="learn-modes-heading"
-      className="border-b-2 border-ink bg-paper py-8 sm:py-10"
+      className="border-b border-slate-200 bg-[#F4F7FC] py-8 sm:py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="border-2 border-ink bg-paper-warm/45 paper-shadow">
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 px-5 py-4 sm:px-7">
             <h2
               id="learn-modes-heading"

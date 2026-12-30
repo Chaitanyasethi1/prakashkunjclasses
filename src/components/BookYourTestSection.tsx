@@ -13,7 +13,7 @@ import {
   type AdmissionTestInput,
 } from "@/lib/validation/forms";
 import { useLanguage } from "./LanguageProvider";
-import { RedPenUnderline, TapeStrip } from "./NotebookMotifs";
+import { RedPenUnderline } from "./NotebookMotifs";
 
 declare global {
   interface Window {
@@ -139,7 +139,7 @@ export function BookYourTestSection({
     <section
       id="book-your-test"
       aria-labelledby="book-test-heading"
-      className="relative scroll-mt-[72px] border-b-2 border-ink bg-paper-warm ruled-paper"
+      className="relative scroll-mt-[72px] border-b border-slate-200 bg-[#F4F7FC]"
     >
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11 lg:px-8 lg:py-12">
         <div className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-10">
@@ -212,13 +212,11 @@ export function BookYourTestSection({
           {/* RIGHT FORM — form comes FIRST on mobile */}
           <div className="order-1 lg:order-2 lg:col-span-6">
             <div
-              className="relative mx-auto w-full max-w-lg border-2 border-ink bg-paper paper-shadow-lg lg:mr-0"
+              className="relative mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:mr-0"
               onFocusCapture={markFormActive}
             >
-              <TapeStrip className="absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2" />
-
               {/* Price Ribbon */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-ink px-4 py-2.5 text-paper sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-ink px-4 py-3 text-paper sm:px-6">
                 <h2 className="font-display text-lg font-bold tracking-tight">
                   {lang === "hi" ? "अपना टेस्ट बुक करें" : "Book Your Test"}
                 </h2>

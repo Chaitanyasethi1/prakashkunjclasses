@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
-import { NotebookDateBox, TapeStrip } from "@/components/NotebookMotifs";
 import { LoginForm } from "@/components/LoginForm";
 
 export const metadata: Metadata = {
@@ -12,47 +11,44 @@ export const metadata: Metadata = {
 
 export default function OfflinePortalPage() {
   return (
-    <section className="graph-sheet min-h-[75vh] py-12 sm:py-18">
+    <section className="min-h-[75vh] bg-[#F4F7FC] py-12 sm:py-16">
       <div className="mx-auto max-w-md px-4">
-        <div className="relative border-2 border-ink bg-paper p-6 paper-shadow-lg sm:p-7">
-          <TapeStrip className="absolute -top-3.5 left-1/2 -translate-x-1/2 rotate-2" />
-          <div className="mb-4 flex items-center gap-3">
-            <div className="relative h-12 w-12 shrink-0">
-              <Image src="/images/prakash-kunj-mark.png" alt="Prakash Kunj logo" fill sizes="48px" className="object-contain" />
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
+            <div className="relative h-11 w-11 shrink-0">
+              <Image
+                src="/images/prakash-kunj-mark.png"
+                alt="Prakash Kunj logo"
+                fill
+                sizes="44px"
+                className="object-contain"
+              />
             </div>
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-brand-blue">
-              Prakash Kunj Education Institute
-            </span>
-          </div>
-          <div className="mb-5 flex items-start justify-between gap-4 border-b border-red-pen/50 pb-4">
             <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-widest text-chalkboard">
-                Student ID Login
-              </p>
-              <h1 className="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold leading-tight text-ink">
                 Offline Student Portal
               </h1>
+              <p className="text-xs text-slate-500">Sign in using your Student ID</p>
             </div>
-            <NotebookDateBox label="ID Slip" pageNo="ID" />
           </div>
 
           <LoginForm mode="student-id" />
 
-          <p className="mt-4 border border-ink/20 bg-sticky/65 p-3 text-[11.5px] leading-relaxed text-ink">
+          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-slate-700">
             Offline classroom students receive a printed Student ID and temporary password from
             Pankaj Kumar (changed on first login). Lost your slip? Call{" "}
-            <a href={SITE_CONFIG.phonePrimaryHref} className="font-bold underline">
+            <a href={SITE_CONFIG.phonePrimaryHref} className="font-semibold text-ink underline">
               {SITE_CONFIG.phonePrimary}
             </a>
             .
           </p>
 
-          <div className="mt-5 flex items-center justify-between text-xs font-semibold">
-            <Link href="/login" className="underline decoration-red-pen underline-offset-4">
-              Email Sign In (Student/Teacher/Admin)
+          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold">
+            <Link href="/login" className="text-brand-blue hover:underline underline-offset-4">
+              Email Sign In
             </Link>
-            <Link href="/" className="font-display italic text-ink hover:text-red-pen">
-              ← Home
+            <Link href="/" className="text-slate-600 hover:text-ink">
+              ← Back to Home
             </Link>
           </div>
         </div>

@@ -28,11 +28,9 @@ import {
   AccountsSketchSvg,
   AllSubjectsSketchSvg,
   MathsSketchSvg,
-  NotebookDateBox,
   RedPenTick,
   RedPenUnderline,
   ScienceSketchSvg,
-  TapeStrip,
 } from "./NotebookMotifs";
 
 export function HomeClient() {
@@ -257,21 +255,19 @@ export function HomeClient() {
 
             {/* Matched Course Index Slip */}
             <div className="lg:col-span-5 lg:pt-6">
-              <div className="relative border-2 border-ink bg-paper p-6 paper-shadow-lg sm:p-7">
-                <TapeStrip className="absolute -top-3 left-8 -rotate-6" />
-                <div className="flex items-start justify-between gap-4 border-b border-red-pen/50 pb-3">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-md sm:p-7">
+                <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-red-pen">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-brand-blue">
                       {lang === "hi" ? "मेल खाने वाला बैच" : "Matched Programme"}
                     </p>
                     <h3 className="mt-1 font-display text-2xl font-bold text-ink">
                       {lang === "hi" ? matchedCourse.titleHi : matchedCourse.titleEn}
                     </h3>
                   </div>
-                  <NotebookDateBox
-                    label={activeFinderSubject.split(" ")[0]}
-                    pageNo={finderClassObj.id}
-                  />
+                  <span className="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-ink">
+                    Class {finderClassObj.id}
+                  </span>
                 </div>
 
                 <p className="mt-4 text-sm font-semibold text-chalkboard">
@@ -383,8 +379,7 @@ export function HomeClient() {
                 </div>
               </div>
 
-              <div className="relative flex flex-col justify-between sticky-note border border-[#DCCE7A] p-6 lg:col-span-4 lg:rotate-1">
-                <TapeStrip className="absolute -top-3 left-6 -rotate-6" />
+              <div className="flex flex-col justify-between rounded-2xl border border-amber-200 bg-amber-50 p-6 lg:col-span-4">
                 <div>
                   <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-red-pen">
                     {lang === "hi" ? "बोर्ड टिप्पणी" : "Board Note"}
@@ -602,9 +597,7 @@ export function HomeClient() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="relative lg:col-span-6">
-              <TapeStrip className="absolute -top-3 left-8 z-20 -rotate-12" />
-              <TapeStrip className="absolute -top-3 right-8 z-20 rotate-12" />
-              <div className="border-2 border-ink bg-paper p-2.5 paper-shadow-lg">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
                 <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink/20">
                   <Image
                     src="/images/home-tuition.jpg"
@@ -750,9 +743,8 @@ export function HomeClient() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="flex flex-col items-start lg:col-span-4">
-              <div className="relative w-full max-w-[300px]">
-                <TapeStrip className="absolute -top-3 left-1/2 z-20 -translate-x-1/2 rotate-2" />
-                <div className="border-2 border-ink bg-paper p-2 paper-shadow-lg">
+              <div className="w-full max-w-[300px]">
+                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
                   <div className="relative aspect-square w-full overflow-hidden border border-ink/20">
                     <Image
                       src="/images/teacher-portrait.jpg"
@@ -860,9 +852,8 @@ export function HomeClient() {
               </Link>
             </div>
 
-            <div className="relative lg:col-span-5">
-              <TapeStrip className="absolute -top-3 left-10 z-20 -rotate-6" />
-              <div className="border-2 border-ink bg-paper p-2 paper-shadow-lg">
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/20">
                   <Image
                     src="/images/study-corner.jpg"
@@ -1023,9 +1014,7 @@ export function HomeClient() {
       ================================================================== */}
       <section className="bg-paper ruled-paper py-16 sm:py-22">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative border-2 border-ink bg-sticky p-7 paper-shadow-lg sm:p-12">
-            <TapeStrip className="absolute -top-3 left-10 -rotate-6" />
-            <TapeStrip className="absolute -top-3 right-10 rotate-6" />
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-7 shadow-sm sm:p-12">
             <div className="grid gap-6 md:grid-cols-12 md:items-center">
               <div className="md:col-span-7">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-red-pen">
