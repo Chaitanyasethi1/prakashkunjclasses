@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { doc, getDoc } from "firebase/firestore";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarDays, CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import { ADMISSION_TEST_CONFIG, type AdmissionTestConfig } from "@/config/addon";
+import { getFirebaseDb, isFirebaseConfigured } from "@/lib/firebase/client";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 import {
   ADMISSION_TEST_CLASS_GROUPS,
@@ -27,7 +29,33 @@ export function BookYourTestSection({
   configOverride?: AdmissionTestConfig;
 }) {
   const { lang } = useLanguage();
-  const cfg = configOverride ?? ADMISSION_TEST_CONFIG;
+  const [liveCfg, setLiveCfg] = useState<AdmissionTestConfig>(
+    configOverride ?? ADMISSION_TEST_CONFIG
+  );
+  const cfg = configOverride ?? liveCfg;
+
+  useEffect(() => {
+    if (configOverride || !isFirebaseConfigured()) return;
+    let active = true;
+    getDoc(doc(getFirebaseDb(), "settings", "admission_test"))
+      .then((snap) => {
+        if (!active || !snap.exists()) return;
+        const d = snap.data() as Partial<AdmissionTestConfig>;
+        setLiveCfg((prev) => ({
+          ...prev,
+          ...(typeof d.enabled === "boolean" ? { enabled: d.enabled } : {}),
+          ...(d.originalPrice ? { originalPrice: d.originalPrice } : {}),
+          ...(d.finalPrice ? { finalPrice: d.finalPrice } : {}),
+          ...(Array.isArray(d.testDates) ? { testDates: d.testDates } : {}),
+        }));
+      })
+      .catch(() => {
+        // Fallback silently to default config
+      });
+    return () => {
+      active = false;
+    };
+  }, [configOverride]);
 
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");

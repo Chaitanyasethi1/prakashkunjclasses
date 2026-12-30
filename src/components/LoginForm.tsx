@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { Eye, EyeOff, KeyRound, ShieldCheck } from "lucide-react";
 import { getFirebaseAuth, isFirebaseConfigured } from "@/lib/firebase/client";
+import { fetchUserProfile, routeForRole } from "@/lib/firebase/roles";
 import { SITE_CONFIG } from "@/config/site";
 
 type Mode = "email" | "student-id";
@@ -30,6 +32,7 @@ function friendlyAuthError(code: string | undefined): string {
 }
 
 export function LoginForm({ mode = "email" }: { mode?: Mode }) {
+  const router = useRouter();
   const [roleHint, setRoleHint] = useState<RoleHint>("student");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -37,7 +40,11 @@ export function LoginForm({ mode = "email" }: { mode?: Mode }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
-  const [signedInUser, setSignedInUser] = useState<{ email: string; uid: string } | null>(null);
+  const [signedInUser, setSignedInUser] = useState<{
+    email: string;
+    uid: string;
+    needsRoleSetup?: boolean;
+  } | null>(null);
 
   const isOffline = mode === "student-id";
 
@@ -73,10 +80,24 @@ export function LoginForm({ mode = "email" }: { mode?: Mode }) {
     try {
       const auth = getFirebaseAuth();
       const cred = await signInWithEmailAndPassword(auth, resolvedEmail(identifier), password);
-      setSignedInUser({
-        email: cred.user.email ?? identifier.trim(),
-        uid: cred.user.uid,
-      });
+      try {
+        const profile = await fetchUserProfile(cred.user.uid);
+        if (profile && profile.status === "active") {
+          router.push(routeForRole(profile.role));
+          return;
+        }
+        setSignedInUser({
+          email: cred.user.email ?? identifier.trim(),
+          uid: cred.user.uid,
+          needsRoleSetup: true,
+        });
+      } catch {
+        setSignedInUser({
+          email: cred.user.email ?? identifier.trim(),
+          uid: cred.user.uid,
+          needsRoleSetup: true,
+        });
+      }
     } catch (err: unknown) {
       const code =
         typeof err === "object" && err !== null && "code" in err
@@ -129,11 +150,28 @@ export function LoginForm({ mode = "email" }: { mode?: Mode }) {
             <p className="mt-0.5 font-bold break-all">{signedInUser.email}</p>
           </div>
         </div>
-        <p className="text-xs leading-relaxed text-graphite">
-          Authentication succeeded! Role-verified dashboards (Student Phase 6, Teacher Phase 5,
-          Admin Phase 4) are being connected next. Your role is always enforced by server-side
-          Firebase Security Rules — never by the login tab.
+        <p className="text-xs leading-relaxed text-slate-700">
+          Login succeeded, but no active role document was found at{" "}
+          <code className="rounded bg-white px-1 py-0.5 font-mono text-[11px]">
+            users/{signedInUser.uid}
+          </code>{" "}
+          in Firestore.
         </p>
+        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11.5px] leading-relaxed text-slate-800">
+          <p className="font-bold">To enable Admin access (one-time setup):</p>
+          <p className="mt-1">
+            Open Firebase Console → Firestore → Collection <code className="font-mono">users</code>{" "}
+            → Document ID <code className="break-all font-mono font-bold">{signedInUser.uid}</code>{" "}
+            → add fields: <code className="font-mono">role: &quot;admin&quot;</code>,{" "}
+            <code className="font-mono">status: &quot;active&quot;</code>,{" "}
+            <code className="font-mono">email: &quot;{signedInUser.email}&quot;</code>,{" "}
+            <code className="font-mono">name: &quot;Pankaj Kumar&quot;</code>. Then refresh and open{" "}
+            <Link href="/admin" className="font-bold text-brand-blue underline">
+              /admin
+            </Link>
+            .
+          </p>
+        </div>
         <div className="flex flex-wrap gap-2.5">
           <Link
             href="/"

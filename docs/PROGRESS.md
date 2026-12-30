@@ -14,7 +14,15 @@ Last updated: 2026-12-29
 - **Phase 8 — Hardening, full testing, deployment:** Not started
 
 ## Decisions & Changes Logged
-- **2026-12-29 — Book Your Test Section Added & Verified:**
+- **2026-12-30 — Live Admin Dashboard (`/admin`) + RBAC `firestore.rules` + `/teacher` & `/student` shells:**
+  - Verified live Firestore `(default)` database exists in project `prakash-kunj`.
+  - Upgraded `firestore.rules` with RBAC helper functions (`isAdmin`, `isTeacher`, reading `users/{uid}.role` & `status == 'active'`). Public stays create-only on `enquiries`, `registrations`, `test_bookings`, `test_booking_keys`; **only Admin** can read/update/delete submissions, manage `settings/*`, and write `audit_logs`.
+  - Built `src/lib/firebase/roles.ts` and upgraded `LoginForm.tsx` to route active users automatically to `/admin`, `/teacher`, or `/student` (showing exact one-time `users/{uid}` setup instructions if an Auth account exists without a role doc yet).
+  - Built `AdminDashboard.tsx` (`/admin`, `noindex`) with 5 real-data tabs: Overview counts, Registrations (`PKR-...` Approve → auto-creates `students/{ID}` + `audit_logs`, Reject, WhatsApp), Admission Test Bookings (`PKT-...` filter + **Export CSV** + status updates), Enquiries (`PK-...` status + WhatsApp), and live **Settings** (`settings/admission_test` — toggle Book Your Test on/off, price ribbon, test dates).
+  - Wired `BookYourTestSection.tsx` to read live `settings/admission_test` from Firestore on mount.
+  - Added clean role portal pages `/teacher` and `/student` (`noindex`).
+  - Removed all `NotebookDateBox` (`PG. / LOC.`) and `TapeStrip` notebook gimmicks across auth & home pages per owner feedback.
+  - **2026-12-29 — Book Your Test Section Added & Verified:**
   - Added `BookYourTestSection.tsx` at the top of the home page (directly under Header, above `BannerCarousel`).
   - Left panel: `"Admission Test 2027"` tag, `"Apna level jaano. Book Your Test"` `<h1>`, notebook chips (`Class VI–XII`, `Online & Offline`, `Maths / Science / Accounts`), zero scholarship percentages or fake counts.
   - Right form: price ribbon (`₹299` struck through, `₹0 (FREE)`), student name, 10-digit mobile, class group (`VI–VIII`, `IX–X`, `XI–XII Science`, `XI–XII Commerce`), Online/Offline mode, 6-digit pincode, parent consent + Terms link, `"Book Free Test"` disabled until valid.
