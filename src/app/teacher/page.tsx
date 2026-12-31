@@ -22,10 +22,10 @@ export default function TeacherPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/login"
+              href="/teacher/login"
               className="rounded-lg bg-ink px-5 py-2.5 text-sm font-bold text-white"
             >
-              Sign In
+              Teacher Sign In
             </Link>
             <Link
               href="/"

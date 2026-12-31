@@ -385,10 +385,10 @@ export function AdminDashboard() {
             and enquiries.
           </p>
           <Link
-            href="/login"
+            href="/admin/login"
             className="mt-5 inline-flex h-10 items-center rounded-lg bg-ink px-5 text-sm font-bold text-white hover:bg-brand-blue"
           >
-            Go to Sign In
+            Go to Admin Login
           </Link>
         </div>
       </div>

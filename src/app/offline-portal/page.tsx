@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
-import { LoginForm } from "@/components/LoginForm";
+import { RoleLoginForm } from "@/components/RoleLoginForm";
 
 export const metadata: Metadata = {
   title: "Offline Student Portal | Prakash Kunj Education Institute",
@@ -32,7 +32,7 @@ export default function OfflinePortalPage() {
             </div>
           </div>
 
-          <LoginForm mode="student-id" />
+          <RoleLoginForm portal="offline-student" />
 
           <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-slate-700">
             Offline classroom students receive a printed Student ID and temporary password from
@@ -45,7 +45,7 @@ export default function OfflinePortalPage() {
 
           <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-semibold">
             <Link href="/login" className="text-brand-blue hover:underline underline-offset-4">
-              Email Sign In
+              Online Student Sign In
             </Link>
             <Link href="/" className="text-slate-600 hover:text-ink">
               ← Back to Home

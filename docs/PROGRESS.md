@@ -14,7 +14,16 @@ Last updated: 2026-12-29
 - **Phase 8 — Hardening, full testing, deployment:** Not started
 
 ## Decisions & Changes Logged
-- **2026-12-30 — Live Admin Dashboard (`/admin`) + RBAC `firestore.rules` + `/teacher` & `/student` shells:**
+- **2026-12-31 — Separated Role Login Portals (Security Hardening):**
+  - Removed the shared `Student | Teacher | Admin` toggle from public `/login` (`LoginForm.tsx` deleted) per owner security feedback.
+  - Created `RoleLoginForm.tsx` enforcing strict role validation against Firestore `users/{uid}` (immediately signs out wrong roles) + 5-attempt 60s lockout cooldown.
+  - Dedicated login URLs (all `noindex`, staff URLs omitted from public navbar/footer):
+    - `/login` — Online Student Sign In only
+    - `/offline-portal` — Offline Student ID Sign In only
+    - `/teacher/login` — Teacher Sign In only
+    - `/admin/login` — Dedicated Private Admin Console Sign In (no public link!)
+  - Admin credentials are never hardcoded in source control; owner creates the account in Firebase Auth + matching `users/{uid}` doc (`role: "admin"`, `status: "active"`).
+  - **2026-12-30 — Live Admin Dashboard (`/admin`) + RBAC `firestore.rules` + `/teacher` & `/student` shells:**
   - Verified live Firestore `(default)` database exists in project `prakash-kunj`.
   - Upgraded `firestore.rules` with RBAC helper functions (`isAdmin`, `isTeacher`, reading `users/{uid}.role` & `status == 'active'`). Public stays create-only on `enquiries`, `registrations`, `test_bookings`, `test_booking_keys`; **only Admin** can read/update/delete submissions, manage `settings/*`, and write `audit_logs`.
   - Built `src/lib/firebase/roles.ts` and upgraded `LoginForm.tsx` to route active users automatically to `/admin`, `/teacher`, or `/student` (showing exact one-time `users/{uid}` setup instructions if an Auth account exists without a role doc yet).

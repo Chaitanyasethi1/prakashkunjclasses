@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_CONFIG } from "@/config/site";
-import { LoginForm } from "@/components/LoginForm";
+import { RoleLoginForm } from "@/components/RoleLoginForm";
 
 export const metadata: Metadata = {
-  title: "Sign In | Prakash Kunj Education Institute",
+  title: "Student Sign In | Prakash Kunj Education Institute",
   robots: { index: false, follow: false },
 };
 
@@ -25,12 +24,14 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <h1 className="font-display text-2xl font-bold leading-tight text-ink">Sign In</h1>
+              <h1 className="font-display text-2xl font-bold leading-tight text-ink">
+                Student Sign In
+              </h1>
               <p className="text-xs text-slate-500">Prakash Kunj Education Institute</p>
             </div>
           </div>
 
-          <LoginForm mode="email" />
+          <RoleLoginForm portal="student" />
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs font-semibold">
             <Link href="/offline-portal" className="text-brand-blue hover:underline underline-offset-4">
@@ -40,14 +41,6 @@ export default function LoginPage() {
               New Student? Register →
             </Link>
           </div>
-
-          <p className="mt-4 text-[11.5px] text-slate-500">
-            Need help accessing your account? Call{" "}
-            <a href={SITE_CONFIG.phonePrimaryHref} className="font-semibold text-ink underline">
-              {SITE_CONFIG.phonePrimary}
-            </a>
-            .
-          </p>
         </div>
       </div>
     </section>
