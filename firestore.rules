@@ -29,6 +29,12 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Teachers directory
+    match /teachers/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isAdmin();
+    }
+
     // Public Write-to-Us queries: create-only publicly, Admin reads/updates/deletes
     match /enquiries/{docId} {
       allow create: if request.resource.data.keys().hasAll([
@@ -76,9 +82,36 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
-    // Non-PII public config editable by Admin (enabled, price ribbon, test dates)
+    // Attendance records
+    match /attendance/{recordId} {
+      allow read: if isAdmin() || isTeacher()
+        || (isSignedIn() && resource.data.studentAuthUid == request.auth.uid);
+      allow create, update: if isAdmin() || isTeacher();
+      allow delete: if isAdmin();
+    }
+
+    // Homework assignments
+    match /homework/{hwId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || isTeacher();
+      allow delete: if isAdmin();
+    }
+
+    // Live class links (only signed-in enrolled users / staff can read)
+    match /live_sessions/{sessionId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin() || isTeacher();
+    }
+
+    // Institute notices
+    match /notices/{noticeId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin() || isTeacher();
+    }
+
+    // Non-PII public config editable by Admin (admission_test, banners, announcement, site_info)
     match /settings/{settingId} {
-      allow read: if settingId == 'admission_test' || settingId == 'announcement' || isAdmin();
+      allow read: if settingId in ['admission_test', 'banners', 'announcement', 'site_info'] || isAdmin();
       allow write: if isAdmin();
     }
 

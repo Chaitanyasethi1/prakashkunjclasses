@@ -4,7 +4,9 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
-import { ANNOUNCEMENT_CONFIG } from "@/config/addon";
+import { doc, getDoc } from "firebase/firestore";
+import { ANNOUNCEMENT_CONFIG, type AnnouncementConfig } from "@/config/addon";
+import { getFirebaseDb, isFirebaseConfigured } from "@/lib/firebase/client";
 import { useLanguage } from "./LanguageProvider";
 
 const POPUP_SESSION_KEY = "pk-announcement-seen-";
@@ -14,8 +16,23 @@ export function AnnouncementPopup() {
   const { lang } = useLanguage();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [liveCfg, setLiveCfg] = useState<AnnouncementConfig>(ANNOUNCEMENT_CONFIG);
 
-  const cfg = ANNOUNCEMENT_CONFIG;
+  useEffect(() => {
+    if (!isFirebaseConfigured()) return;
+    let active = true;
+    getDoc(doc(getFirebaseDb(), "settings", "announcement"))
+      .then((snap) => {
+        if (!active || !snap.exists()) return;
+        setLiveCfg((prev) => ({ ...prev, ...(snap.data() as Partial<AnnouncementConfig>) }));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const cfg = liveCfg;
 
   useEffect(() => {
     if (!cfg.enabled) return;

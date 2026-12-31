@@ -4,7 +4,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { doc, getDoc } from "firebase/firestore";
 import { BANNER_SLIDES, type BannerSlide } from "@/config/addon";
+import { getFirebaseDb, isFirebaseConfigured } from "@/lib/firebase/client";
 import { useLanguage } from "./LanguageProvider";
 
 function isSlideActiveToday(slide: BannerSlide, todayISO: string): boolean {
@@ -20,14 +22,35 @@ export function BannerCarousel({
   slidesOverride?: BannerSlide[];
 }) {
   const { lang } = useLanguage();
+  const [liveSlides, setLiveSlides] = useState<BannerSlide[] | null>(null);
+
+  useEffect(() => {
+    if (slidesOverride || !isFirebaseConfigured()) return;
+    let active = true;
+    getDoc(doc(getFirebaseDb(), "settings", "banners"))
+      .then((snap) => {
+        if (!active || !snap.exists()) return;
+        const data = snap.data();
+        if (Array.isArray(data.slides) && data.slides.length > 0) {
+          setLiveSlides(data.slides as BannerSlide[]);
+        }
+      })
+      .catch(() => {
+        // Fallback silently to default config
+      });
+    return () => {
+      active = false;
+    };
+  }, [slidesOverride]);
+
   const slides = useMemo(() => {
-    const source = slidesOverride ?? BANNER_SLIDES;
+    const source = slidesOverride ?? liveSlides ?? BANNER_SLIDES;
     const today = new Date().toISOString().slice(0, 10);
     return source
       .filter((s) => isSlideActiveToday(s, today))
       .sort((a, b) => a.order - b.order)
       .slice(0, 5);
-  }, [slidesOverride]);
+  }, [slidesOverride, liveSlides]);
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);

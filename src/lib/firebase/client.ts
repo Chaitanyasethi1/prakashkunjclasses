@@ -1,5 +1,5 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
-import { getAuth, type Auth } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, signOut, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
 import { getAnalytics, isSupported, type Analytics } from "firebase/analytics";
@@ -46,6 +46,36 @@ export function getFirebaseAuth(): Auth {
     cachedAuth = getAuth(getFirebaseApp());
   }
   return cachedAuth;
+}
+
+/**
+ * Generates a readable temporary password for newly created student/teacher accounts.
+ */
+export function generateTempPassword(prefix = "Pk"): string {
+  const digits = Math.floor(100000 + Math.random() * 900000);
+  return `${prefix}@${digits}`;
+}
+
+/**
+ * Creates a real Firebase Auth user using a SECONDARY named FirebaseApp instance so
+ * the currently signed-in Admin/Teacher session is NEVER logged out or overwritten!
+ */
+export async function provisionAuthUserWithoutLogout(
+  email: string,
+  password: string
+): Promise<{ uid: string; email: string }> {
+  if (!isFirebaseConfigured()) {
+    throw new Error("Firebase is not configured.");
+  }
+  const existing = getApps().find((a) => a.name === "pk-provisioning");
+  const secondaryApp = existing ?? initializeApp(firebaseConfig, "pk-provisioning");
+  const secondaryAuth = getAuth(secondaryApp);
+  try {
+    const cred = await createUserWithEmailAndPassword(secondaryAuth, email.trim(), password);
+    return { uid: cred.user.uid, email: cred.user.email ?? email.trim() };
+  } finally {
+    await signOut(secondaryAuth).catch(() => {});
+  }
 }
 
 export function getFirebaseDb(): Firestore {

@@ -14,7 +14,17 @@ Last updated: 2026-12-29
 - **Phase 8 — Hardening, full testing, deployment:** Not started
 
 ## Decisions & Changes Logged
-- **2026-12-31 — Separated Role Login Portals (Security Hardening):**
+- **2026-12-31 — Admin Login Provisioning, Full Live Teacher/Student Portals, Website CMS:**
+  - Added `provisionAuthUserWithoutLogout()` in `src/lib/firebase/client.ts` using a secondary named Firebase App (`pk-provisioning`) so Admin creates **real Firebase Auth logins** for Students & Teachers without logging out!
+  - Upgraded `/admin` (`AdminDashboard.tsx`):
+    - **Approve & Create Login** modal on `Registrations` (`PKR-...`) → creates Firebase Auth user + `users/{uid}` + `students/{ID}` + `audit_logs` + printable/copy/WhatsApp **Credentials Slip**.
+    - **Users & Teachers** tab → create Teacher logins (`/teacher/login`) and direct Offline Student IDs (`/offline-portal`).
+    - **Banners & Site CMS** tab → live editors saved straight to Firestore (`settings/admission_test`, `settings/banners`, `settings/announcement`).
+  - Wired `BannerCarousel.tsx`, `AnnouncementPopup.tsx`, and `BookYourTestSection.tsx` to read live Firestore settings with zero-flicker static fallbacks.
+  - Upgraded `/teacher` (`TeacherPortal.tsx`) with live Attendance (`Mark All Present`), Homework, Live Class links (`Meet`/`Zoom`), and quick Offline Student slip.
+  - Upgraded `/student` (`StudentPortal.tsx`) with live Class Join link, Attendance history, Homework list, and Change Password (`updatePassword`).
+  - Expanded `firestore.rules` with RBAC for `teachers`, `attendance`, `homework`, `live_sessions`, `notices`, and `settings/{admission_test,banners,announcement,site_info}`.
+  - **2026-12-31 — Separated Role Login Portals (Security Hardening):**
   - Removed the shared `Student | Teacher | Admin` toggle from public `/login` (`LoginForm.tsx` deleted) per owner security feedback.
   - Created `RoleLoginForm.tsx` enforcing strict role validation against Firestore `users/{uid}` (immediately signs out wrong roles) + 5-attempt 60s lockout cooldown.
   - Dedicated login URLs (all `noindex`, staff URLs omitted from public navbar/footer):
